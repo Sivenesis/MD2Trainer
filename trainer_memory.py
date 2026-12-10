@@ -344,7 +344,7 @@ class MemoryManager:
         identity = self.character_identity()
         if identity is None:
             return []
-        inv_comp = self.read_ptr(identity[1] + 0xDA0)
+        inv_comp = self.read_ptr(identity[1] + 0xDC0)
         if not inv_comp:
             return []
         slots_data = self.read_ptr(inv_comp + 0x260)

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-MINECRAFT DUNGEONS II - STANDALONE NATIVE TRAINER v1.0.6
+MINECRAFT DUNGEONS II - STANDALONE NATIVE TRAINER v1.0.7
 Target: Dungeons-WinGDK-Shipping.exe (Singleplayer / Offline)
 Direct Win32 Memory Access - Zero Debugger, Zero Watchdog Conflicts, Zero Dependencies.
 """
@@ -17,7 +17,7 @@ from trainer_widgets import FlowFrame
 class TrainerApp(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title("Minecraft Dungeons II - Native Trainer v1.0.6")
+        self.title("Minecraft Dungeons II - Native Trainer v1.0.7")
         self.geometry("940x800")
         self.minsize(880, 720)
         self.configure(bg="#0b111b")
@@ -198,7 +198,7 @@ class TrainerApp(tk.Tk):
 
         title_lbl = tk.Label(
             top_bar,
-            text="MINECRAFT DUNGEONS II - NATIVE TRAINER v1.0.6",
+            text="MINECRAFT DUNGEONS II - NATIVE TRAINER v1.0.7",
             font=("Segoe UI", 13, "bold"),
             bg="#0b111b",
             fg="#64d8cb",
@@ -358,7 +358,7 @@ class TrainerApp(tk.Tk):
             "emeralds_current",
             [
                 ("+1,000", lambda: self.adjust_emeralds(1000)),
-                ("Max (9,999)", lambda: self.set_emeralds(9999)),
+                ("Max (999,999)", lambda: self.set_emeralds(999999)),
             ],
             custom_entry=True,
             setter=self.set_emeralds,
@@ -395,7 +395,7 @@ class TrainerApp(tk.Tk):
             "springstone_current",
             [
                 ("+500", lambda: self.adjust_springstone(500)),
-                ("Max (9,999)", lambda: self.set_springstone(9999)),
+                ("Max (999)", lambda: self.set_springstone(999)),
             ],
             custom_entry=True,
             setter=self.set_springstone,
@@ -496,8 +496,8 @@ class TrainerApp(tk.Tk):
 
     def set_emeralds(self, val):
         val = finite_float(val)
-        self.mem.write_float("emeralds_cap_base", max(9999.0, val))
-        self.mem.write_float("emeralds_cap_cur", max(9999.0, val))
+        self.mem.write_float("emeralds_cap_base", max(999999.0, val))
+        self.mem.write_float("emeralds_cap_cur", max(999999.0, val))
         self.mem.write_float("emeralds_base", val)
         self.mem.write_float("emeralds_current", val)
 
@@ -510,7 +510,7 @@ class TrainerApp(tk.Tk):
 
     def apply_freeze_emeralds(self):
         cap = self.mem.require_float("emeralds_cap_cur")
-        val = max(cap, 9999.0)
+        val = max(cap, 999999.0)
         self.mem.write_float("emeralds_cap_base", val)
         self.mem.write_float("emeralds_cap_cur", val)
         self.mem.write_float("emeralds_base", val)
@@ -518,8 +518,8 @@ class TrainerApp(tk.Tk):
 
     def set_springstone(self, val):
         val = finite_float(val)
-        self.mem.write_float("springstone_cap_base", max(9999.0, val))
-        self.mem.write_float("springstone_cap_cur", max(9999.0, val))
+        self.mem.write_float("springstone_cap_base", max(999.0, val))
+        self.mem.write_float("springstone_cap_cur", max(999.0, val))
         self.mem.write_float("springstone_base", val)
         self.mem.write_float("springstone_current", val)
 
@@ -532,7 +532,7 @@ class TrainerApp(tk.Tk):
 
     def apply_freeze_springstone(self):
         cap = self.mem.require_float("springstone_cap_cur")
-        val = max(cap, 9999.0)
+        val = max(cap, 999.0)
         self.mem.write_float("springstone_cap_base", val)
         self.mem.write_float("springstone_cap_cur", val)
         self.mem.write_float("springstone_base", val)

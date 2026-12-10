@@ -178,7 +178,7 @@ class MemoryRegressions(unittest.TestCase):
 
         def read_ptr(address):
             return {
-                0x10000 + 0xDA0: 0x20000,
+                0x10000 + 0xDC0: 0x20000,
                 0x20000 + 0x260: slots,
                 slots + 0x40: first,
                 slots + 0x50 + 0x40: second,
